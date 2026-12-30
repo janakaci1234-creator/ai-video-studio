@@ -1,0 +1,93 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#101124;
+color:white;
+padding:25px;
+}
+.container{max-width:750px;margin:auto}
+h1{color:#a78bfa;text-align:center;font-size:34px}
+.subtitle{text-align:center;color:#bbb}
+.card{
+background:#20213b;
+padding:22px;
+border-radius:18px;
+margin-top:25px;
+}
+label{display:block;margin:15px 0 8px}
+input,textarea,select{
+width:100%;padding:14px;border:0;
+border-radius:10px;background:#30314d;
+color:white;font-size:16px;
+}
+textarea{height:120px}
+button{
+width:100%;padding:16px;
+margin-top:20px;border:0;border-radius:12px;
+background:linear-gradient(90deg,#7c3aed,#ec4899);
+color:white;font-size:17px;font-weight:bold;
+}
+#result{margin-top:20px;color:#c4b5fd;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎬 AI Video Studio</h1>
+<p class="subtitle">Create Amazing Videos with AI</p>
+
+<div class="card">
+<h2>Create Your Video</h2>
+
+<label>Video description</label>
+<textarea id="prompt" placeholder="Describe the video you want to create..."></textarea>
+
+<label>Video style</label>
+<select id="style">
+<option>Cinematic</option>
+<option>Animation</option>
+<option>Realistic</option>
+<option>Cartoon</option>
+<option>Social Media</option>
+</select>
+
+<label>Video duration</label>
+<select id="duration">
+<option>15 seconds</option>
+<option>30 seconds</option>
+<option>60 seconds</option>
+</select>
+
+<button onclick="createVideo()">✨ Create Video Idea</button>
+
+<div id="result"></div>
+</div>
+</div>
+
+<script>
+function createVideo(){
+const prompt=document.getElementById("prompt").value;
+const style=document.getElementById("style").value;
+const duration=document.getElementById("duration").value;
+if(!prompt.trim()){
+alert("Please describe your video!");
+return;
+}
+document.getElementById("result").innerHTML=
+"<h3>🎉 Your video plan is ready!</h3>"+
+"<p><b>Description:</b> "+prompt.replace(/</g,"&lt;")+"</p>"+
+"<p><b>Style:</b> "+style+"</p>"+
+"<p><b>Duration:</b> "+duration+"</p>"+
+"<p>Next step: Connect an AI video generation service.</p>";
+}
+</script>
+</body>
+</html>
